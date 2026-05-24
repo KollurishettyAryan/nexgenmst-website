@@ -23,7 +23,7 @@ jobs:
           cd nexgenmst-website || git clone https://github.com/KollurishettyAryan/nexgenmst-website.git
           cd nexgenmst-website
           git pull
-          sudo docker stop nexgen-container || true
-          sudo docker rm nexgen-container || true
+          sudo docker stop $(sudo docker ps -q) || true
+          sudo docker rm $(sudo docker ps -aq) || true
           sudo docker build -t nexgen-site .
           sudo docker run -d --name nexgen-container -p 9099:80 nexgen-site
