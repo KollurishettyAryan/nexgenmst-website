@@ -26,4 +26,4 @@ jobs:
           sudo docker stop nexgen-container || true
           sudo docker rm nexgen-container || true
           sudo docker build -t nexgen-site .
-          sudo docker run -d --name nexgen-container -p 9090:80 nexgen-site
+          sudo docker run -d --name nexgen-container -p 9099:80 nexgen-site
