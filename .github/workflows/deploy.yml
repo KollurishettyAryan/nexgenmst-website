@@ -1,0 +1,29 @@
+name: Deploy Website
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Deploy to EC2
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.EC2_HOST }}
+        username: ubuntu
+        key: ${{ secrets.EC2_SSH_KEY }}
+        script: |
+          cd nexgenmst-website || git clone https://github.com/KollurishettyAryan/nexgenmst-website.git
+          cd nexgenmst-website
+          git pull
+          sudo docker stop nexgen-container || true
+          sudo docker rm nexgen-container || true
+          sudo docker build -t nexgen-site .
+          sudo docker run -d --name nexgen-container -p 9090:80 nexgen-site
